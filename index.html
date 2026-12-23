@@ -6,7 +6,7 @@
 <title>MicroMain night shift</title>
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Inter:wght@400;700;800&display=swap">
 <style>
 :root{--ink:#0a1020;--paper:#fff;--blue:#0a3aa8;--orange:#ff7a2a}
 *{box-sizing:border-box;min-width:0}
@@ -138,7 +138,13 @@ header img{width:168px;height:auto;display:block}header nav{display:flex;gap:30p
 #setup{background:var(--blue);color:#fff;padding:clamp(80px,10vw,150px) 0}#setup .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:64px 80px}#setup h2{font-size:clamp(34px,4vw,56px);margin-bottom:34px}#setup li{padding:18px 0;border-top:1.5px solid rgba(255,255,255,.35);font-size:19px}#setup ul{list-style:none;margin:0;padding:0}
 #ask{padding:clamp(80px,10vw,150px) 0}#ask .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px 80px;align-items:start}#ask h2{font-size:clamp(34px,4vw,56px)}details{border-top:1.5px solid var(--ink)}details:last-child{border-bottom:1.5px solid var(--ink)}summary{cursor:pointer;padding:20px 0;font-weight:650;font-size:20px}details p{padding:0 0 24px;color:#3b455a}
 #end{position:relative;z-index:1;height:100vh;height:100svh;display:flex;align-items:center}#end::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,12,.86),rgba(3,6,12,.55) 32%,transparent 62%)}#end .in{position:relative}@media(max-width:799px){#end{align-items:flex-end;padding-bottom:110px}#end::before{background:linear-gradient(0deg,rgba(3,6,12,.94),rgba(3,6,12,.72) 42%,transparent 70%)}}
-footer{position:relative;z-index:3;background:#04070d;padding:44px 0;font-size:16px;color:#c3cde0}footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}footer a{padding:6px 0}
+footer{position:relative;z-index:3;background:#071a40;color:#c9d6f2;font:400 14.5px/1.45 Inter,Arial,sans-serif;padding:65px 0 22px}footer .in{max-width:1200px}
+footer a{color:#c9d6f2;text-decoration:none}footer a:hover{color:#fff;text-decoration:underline}
+.fc{display:grid;grid-template-columns:1.25fr repeat(5,1fr);gap:40px 28px}.fc h3{font:700 14px/21px Inter,Arial,sans-serif;letter-spacing:0;color:#fff;margin:18px 0 14px}.fc ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
+.fc img{width:170px;height:auto;display:block;margin:6px 0 34px}.so{display:flex;gap:10px;margin-bottom:22px}.so a{width:40px;height:40px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-weight:800;font-size:14px;display:grid;place-items:center}.so a:hover{background:rgba(255,255,255,.22);text-decoration:none}
+.ad{line-height:1.7}.ad p{margin-bottom:16px}.ad strong{display:block;color:#fff;font-weight:700}
+.cp{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:16px 24px;border-top:1px solid rgba(255,255,255,.14);margin-top:28px;padding-top:28px;font-size:13.5px;color:#a9badf}.cp img{height:34px;width:auto;justify-self:end;display:block}
+@media(max-width:1000px){.fc{grid-template-columns:repeat(3,1fr)}.fc>div:first-child{grid-column:1/-1}}@media(max-width:799px){footer{padding-bottom:28px}.fc{grid-template-columns:1fr 1fr;gap:20px 24px}.fc a{padding:4px 0;display:inline-block}.so a{padding:0;display:grid}.cp{grid-template-columns:1fr}.cp img{justify-self:start}}
 </style>
 <section id="setup"><div class="in"><div><h2>Right-sized for SMBs. Ready for enterprise.</h2><ul><li><strong>SSO.</strong> Single sign-on for secure, centralized access.</li><li><strong>API.</strong> Connect MicroMain to the systems you already run.</li><li><strong>InsightStream.</strong> Live data, refreshed in as little as 15 seconds, in the BI tool you already use.</li><li><strong>Multi-site, multi-country.</strong> Customers run 40+ sites on one MicroMain system.</li></ul></div>
 <div><h2>Software is only the start.</h2><ul><li><strong>Implementation.</strong> Get up and running quickly with a plan tailored to your operations.</li><li><strong>Training.</strong> Build confidence and drive adoption with hands-on, role-based training.</li><li><strong>Data migration.</strong> Move your existing asset, work order and inventory data safely and efficiently.</li></ul><p class="yrs">30+ years in maintenance software. Stable ownership.</p></div></div></section>
@@ -153,7 +159,18 @@ footer{position:relative;z-index:3;background:#04070d;padding:44px 0;font-size:1
 </div>
 <section id="end" data-ch><div class="in"><div class="say"><h2>Make your next workday work better.</h2><p>Walk through MicroMain with one of our software experts, or try it with your own data.</p><div class="row"><a class="btn" href="https://micromain.com/book-a-demo/">Book a demo</a><a class="btn line" href="https://micromain.com/free-trial/">Start a free trial</a></div><p>Or call <a href="tel:+15123283235">(512) 328-3235</a></p></div></div></section>
 </main>
-<footer><div class="in"><span>3267 Bee Caves Rd, Suite 107-230, Austin, TX 78746</span><a href="https://micromain.com/cmms-software/">CMMS software</a><a href="https://micromain.com/pricing/">Pricing</a><a href="https://micromain.com/case-studies/">Case studies</a><a href="https://micromain.com/contact/">Contact and support</a><span>© 2026 MicroMain Corp.</span></div></footer>
+<footer><div class="in"><div class="fc">
+<div><a href="https://micromain.com/"><img src="logo-white.png" alt="MicroMain" width="372" height="52"></a>
+<div class="so"><a href="https://www.facebook.com/MicroMain/" aria-label="Facebook">f</a><a href="https://twitter.com/micromaincorp" aria-label="X">X</a><a href="https://www.linkedin.com/company/micromain-corporation/" aria-label="LinkedIn">in</a><a href="https://www.youtube.com/channel/UCi5WBfKLAeBf0XjYkZ6okVA" aria-label="YouTube"><svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M5 3l8 5-8 5z"/></svg></a></div>
+<div class="ad"><p>3267 Bee Caves Rd<br>Suite 107-230<br>Austin TX 78746<br>(512) 328-3235</p><p><strong>Learn More</strong><a href="mailto:info@micromain.com">info@micromain.com</a></p><p><strong>Contact Support</strong><a href="mailto:support@micromain.com">support@micromain.com</a></p></div></div>
+<div><h3>Products</h3><ul><li><a href="https://micromain.com/cmms-software/">CMMS Software</a></li><li><a href="https://micromain.com/eam-software/">EAM Software</a></li></ul></div>
+<div><h3>Services</h3><ul><li><a href="https://micromain.com/cmms-training/">CMMS Training</a></li><li><a href="https://micromain.com/cmms-implementation-services/">Implementation Services</a></li><li><a href="https://micromain.com/data-services/">Data Services</a></li></ul></div>
+<div><h3>Customers</h3><ul><li><a href="https://micromain.com/industries-we-serve/">Industries We Serve</a></li><li><a href="https://micromain.com/case-studies/">Case Studies</a></li><li><a href="https://micromain.com/testimonials/">Testimonials</a></li></ul></div>
+<div><h3>Resources</h3><ul><li><a href="https://micromain.com/free-trial/">Free Trial</a></li><li><a href="https://micromain.com/book-a-demo/">Book a Demo</a></li><li><a href="https://micromain.com/watch-our-demo-videos/">Watch Demo Videos</a></li><li><a href="https://micromain.com/referral-program/">Referral Program</a></li><li><a href="https://micromain.com/technical-support/">Technical Support</a></li></ul></div>
+<div><h3>Company</h3><ul><li><a href="https://micromain.com/contact/">Contact Us</a></li><li><a href="https://micromain.com/newsletters/">Newsletters</a></li><li><a href="https://micromain.com/sitemap/">Sitemap</a></li></ul></div>
+</div>
+<div class="cp"><span>© 2026 MicroMain Corp. All rights reserved. Part of the JDM Technology Group.</span><a href="https://micromain.com/our-privacy-policy/">Privacy Policy</a><img src="footer-badges.png" alt="Top Performer, Featured Customers. Crozdesk Quality Choice 2022. Crozdesk Trusted Vendor 2022." width="652" height="176"></div>
+</div></footer>
 <script>
 {
 const Q=[['Manufacturing','Keep production equipment reliable and running at peak.','Mammoth reduced its overall maintenance costs by 52% with a maintenance management system.'],
