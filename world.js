@@ -45,19 +45,19 @@ function weather(mat, { bump = 0.0016, scale = 34, grime = 0.45, gloss = 0.25 } 
 
 const phys = (o) => new THREE.MeshPhysicalMaterial(o);
 export const M = {
-  blue: weather(phys({ color: 0x24272c, roughness: 0.38, clearcoat: 0.55, clearcoatRoughness: 0.22 })),
-  blueDk: weather(phys({ color: 0x15171b, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 })),
-  steel: weather(phys({ color: 0xc9ced4, metalness: 1, roughness: 0.24 }), { bump: 0.0006, grime: 0.12, gloss: 0.18 }),
+  blue: weather(phys({ color: 0x0547cf, roughness: 0.36, clearcoat: 0.9, clearcoatRoughness: 0.22 })),
+  blueDk: weather(phys({ color: 0x072a86, roughness: 0.42, clearcoat: 0.6, clearcoatRoughness: 0.3 })),
+  steel: weather(phys({ color: 0xc9ced4, metalness: 1, roughness: 0.24 }), { bump: 0.0008, grime: 0.3, gloss: 0.3 }),
   bright: phys({ color: 0xf2f5f8, metalness: 1, roughness: 0.08 }),
   brass: weather(phys({ color: 0xd9a441, metalness: 1, roughness: 0.25 }), { bump: 0.001, grime: 0.3 }),
   iron: weather(phys({ color: 0x191c21, metalness: 0.4, roughness: 0.55 }), { grime: 0.6 }),
   rubber: phys({ color: 0x0b0b0c, roughness: 0.82 }),
   orange: phys({ color: 0xff6a1f, roughness: 0.38, clearcoat: 0.5 }),
-  insert: phys({ color: 0xff6a1f, roughness: 0.4, clearcoat: 0.5 }),
-  red: weather(phys({ color: 0xff5a14, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.15 }), { grime: 0.25 }),
+  insert: phys({ color: 0x3f8cff, roughness: 0.4, clearcoat: 0.5 }),
+  red: weather(phys({ color: 0xc21a12, roughness: 0.32, clearcoat: 1, clearcoatRoughness: 0.15 }), { grime: 0.25 }),
   yellow: weather(phys({ color: 0xf0a800, roughness: 0.5 }), { grime: 0.5 }),
-  concrete: weather(new THREE.MeshStandardMaterial({ color: 0x141619, roughness: 0.88 }), { bump: 0.012, scale: 10, grime: 0.5 }),
-  tank: weather(phys({ color: 0xaeb4bb, metalness: 1, roughness: 0.27 }), { bump: 0.0005, grime: 0.07, gloss: 0.16 }),
+  concrete: weather(new THREE.MeshStandardMaterial({ color: 0x4b4e52, roughness: 0.88 }), { bump: 0.012, scale: 10, grime: 0.5 }),
+  tank: weather(phys({ color: 0xbfc6cd, metalness: 1, roughness: 0.3 }), { bump: 0.0006, grime: 0.35, gloss: 0.5 }),
 };
 
 // Lathe along the x axis with softly rounded corners, so edges catch light like real castings.
@@ -121,7 +121,7 @@ function tagTexture() {
     finder(0, 0); finder(14, 0); finder(0, 14);
     c.font = `700 62px ${FONT}`; c.fillText('Pump 7', 280, 110);
     c.font = `500 30px ${FONT}`; c.fillText('Filler feed', 282, 160); c.fillText('Line 2', 282, 200);
-    c.fillStyle = '#ff6a1f'; c.fillRect(280, 236, 200, 10);
+    c.fillStyle = '#0a3fc4'; c.fillRect(280, 236, 200, 10);
   });
 }
 
@@ -237,8 +237,8 @@ function buildPump() {
   const el = new THREE.CatmullRomCurve3([V(2.14, 0, 0), V(2.9, 0, 0), V(3.35, 0, 0), V(3.72, -0.15, 0), V(3.85, -0.55, 0), V(3.85, -1.25, 0)]);
   suction.add(mesh(new THREE.TubeGeometry(el, 60, 0.21, 32), M.tank)); const sf = flange(0.4, 0.07, 8, M.steel); sf.position.x = 2.16; suction.add(sf);
   const disch = part('Discharge pipe', 'Water out to the filler.', [2.6, 1.5, 0], 3); disch.userData.pipe = true;
-  const dl = new THREE.CatmullRomCurve3([V(1.42, 1.18, 0), V(1.42, 2.1, 0), V(1.42, 2.75, 0), V(1.42, 3.05, -0.12), V(1.42, 3.2, -0.5), V(1.42, 3.2, -1.2), V(1.42, 3.2, -4), V(1.42, 3.2, -6.7), V(1.52, 3.2, -7.2), V(1.95, 3.2, -7.4), V(3.9, 3.2, -7.4), V(4.42, 3.15, -7.4), V(4.6, 2.9, -7.4), V(4.6, 2.5, -7.4)]);
-  disch.add(mesh(new THREE.TubeGeometry(dl, 220, 0.19, 32), M.tank)); const df = flange(0.36, 0.07, 8, M.steel); df.rotation.z = PI / 2; df.position.set(1.42, 1.2, 0); disch.add(df);
+  const dl = new THREE.CatmullRomCurve3([V(1.42, 1.18, 0), V(1.42, 2.1, 0), V(1.42, 2.75, 0), V(1.42, 3.05, -0.12), V(1.42, 3.2, -0.5), V(1.42, 3.2, -1.2), V(1.42, 3.2, -9)]);
+  disch.add(mesh(new THREE.TubeGeometry(dl, 120, 0.19, 32), M.tank)); const df = flange(0.36, 0.07, 8, M.steel); df.rotation.z = PI / 2; df.position.set(1.42, 1.2, 0); disch.add(df);
   const vg = new THREE.Group(); vg.position.set(1.42, 1.95, 0); disch.add(vg);
   const v1 = lathe([[-0.3, 0.2], [-0.3, 0.3], [-0.23, 0.3], [-0.2, 0.24], [0.2, 0.24], [0.23, 0.3], [0.3, 0.3], [0.3, 0.2]], M.blueDk); v1.rotation.z = PI / 2; vg.add(v1);
   const bon = lathe([[0, 0.2], [0.3, 0.16], [0.34, 0.1], [0.55, 0.05], [0.8, 0.03], [0.8, 0]], M.blueDk); bon.rotation.y = -PI / 2; vg.add(bon);
@@ -257,7 +257,7 @@ function buildPump() {
 
 function buildHall(scene) {
   const g = new THREE.Group(); scene.add(g);
-  const floor = mesh(new THREE.PlaneGeometry(120, 90).rotateX(-PI / 2), weather(new THREE.MeshStandardMaterial({ color: 0x0a0b0d, roughness: 0.9 }), { bump: 0.0, scale: 5, grime: 0.0, gloss: 0.0 }), 0, 0, -8); floor.castShadow = false; g.add(floor);
+  const floor = mesh(new THREE.PlaneGeometry(120, 90).rotateX(-PI / 2), weather(new THREE.MeshStandardMaterial({ color: 0x24272b, roughness: 0.75 }), { bump: 0.02, scale: 5, grime: 0.7, gloss: 0.5 }), 0, 0, -8); floor.castShadow = false; g.add(floor);
   // walkway lines
   [[2.6, 0.12], [3.95, 0.12]].forEach(([z, w]) => { const l = mesh(new THREE.PlaneGeometry(70, w).rotateX(-PI / 2), M.yellow, 0, 0.004, z); l.castShadow = false; g.add(l); });
 
@@ -268,11 +268,11 @@ function buildHall(scene) {
       vertexShader: 'uniform mat4 textureMatrix;varying vec4 vUv;varying vec3 vW;void main(){vUv=textureMatrix*vec4(position,1.);vec4 w=modelMatrix*vec4(position,1.);vW=w.xyz;gl_Position=projectionMatrix*viewMatrix*w;}',
       fragmentShader: `uniform sampler2D tDiffuse;uniform float wet;varying vec4 vUv;varying vec3 vW;${NOISE}
       void main(){vec2 uv=vUv.xy/vUv.w;vec3 vd=normalize(cameraPosition-vW);float f=pow(1.-clamp(vd.y,0.,1.),3.);
-      float pud=.5;float dist=length(cameraPosition-vW);
+      float p=fbm(vec3(vW.xz*.55,1.));float pud=smoothstep(.44,.56,p);float dist=length(cameraPosition-vW);
       vec2 n=vec2(n3(vec3(vW.xz*9.,0.)),n3(vec3(vW.xz*9.,5.)))-.5;
-      float bl=.016;vec3 c=vec3(0.);float a0=h3(vec3(gl_FragCoord.xy,1.))*6.28;
-      for(int i=0;i<12;i++){float fi=float(i);float r=sqrt((fi+.5)/12.)*bl;float a=a0+fi*2.4;c+=min(texture2D(tDiffuse,uv+n*.0015+vec2(cos(a)*r*.6,sin(a)*r*1.5)).rgb,vec3(3.));}
-      c/=12.;float k=.34*(.12+.95*f)*wet*smoothstep(60.,18.,dist);gl_FragColor=vec4(c*k,1.);}`,
+      float bl=mix(.020,.0022,pud);vec3 c=vec3(0.);float a0=h3(vec3(gl_FragCoord.xy,1.))*6.28;
+      for(int i=0;i<12;i++){float fi=float(i);float r=sqrt((fi+.5)/12.)*bl;float a=a0+fi*2.4;c+=min(texture2D(tDiffuse,uv+n*mix(.012,.002,pud)+vec2(cos(a)*r*.6,sin(a)*r*1.5)).rgb,vec3(3.));}
+      c/=12.;float k=mix(.16,.62,pud)*(.22+.9*f)*wet*smoothstep(60.,18.,dist);gl_FragColor=vec4(c*k,1.);}`,
     },
   });
   reflector.rotation.x = -PI / 2; reflector.position.set(0, 0.008, -8);
@@ -304,8 +304,8 @@ function buildHall(scene) {
   line.add(box(44, 0.1, 0.62, M.iron, 0, 1.12, 0, 0.02), box(44, 0.2, 0.05, M.steel, 0, 1.12, 0.36, 0.02), box(44, 0.2, 0.05, M.steel, 0, 1.12, -0.36, 0.02), box(44, 0.035, 0.035, M.steel, 0, 1.52, 0.3, 0.012), box(44, 0.035, 0.035, M.steel, 0, 1.52, -0.3, 0.012));
   for (let x = -21; x <= 21; x += 2.1) { line.add(box(0.09, 1.1, 0.09, M.steel, x, 0.55, 0.3, 0.02), box(0.09, 1.1, 0.09, M.steel, x, 0.55, -0.3, 0.02), box(0.06, 0.06, 0.6, M.steel, x, 0.3, 0, 0.02)); }
   const bp = [[0, 0], [0.11, 0], [0.125, 0.02], [0.125, 0.34], [0.11, 0.42], [0.05, 0.52], [0.045, 0.62], [0.05, 0.63], [0, 0.64]].map(([r, y]) => new THREE.Vector2(r, y));
-  const glass = phys({ color: 0x59636e, roughness: 0.06, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.62, emissive: 0x11151a, emissiveIntensity: 0.3 });
-  const N = 130, bottles = new THREE.InstancedMesh(new THREE.LatheGeometry(bp, 22), glass, N), caps = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.052, 0.052, 0.05, 16), M.orange, N), labels = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.127, 0.127, 0.16, 22, 1, true), phys({ color: 0xf6f1e6, roughness: 0.6 }), N);
+  const glass = phys({ color: 0x1f8f6a, roughness: 0.06, metalness: 0, clearcoat: 1, transparent: true, opacity: 0.62, emissive: 0x0b4a35, emissiveIntensity: 0.35 });
+  const N = 130, bottles = new THREE.InstancedMesh(new THREE.LatheGeometry(bp, 22), glass, N), caps = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.052, 0.052, 0.05, 16), M.bright, N), labels = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.127, 0.127, 0.16, 22, 1, true), phys({ color: 0xf6f1e6, roughness: 0.6 }), N);
   [bottles, caps, labels].forEach((b) => { b.frustumCulled = false; b.castShadow = b === bottles; line.add(b); });
 
   // rotary filler
@@ -314,13 +314,11 @@ function buildHall(scene) {
   fil.add(y([[0, 0], [0, 1.5], [0.85, 1.5], [1.0, 1.35], [1.0, 0]], M.tank), y([[2.5, 0], [2.5, 1.35], [2.7, 1.45], [3.5, 1.45], [3.9, 1.1], [4.1, 0]], M.tank), y([[1, 0], [1, 0.4], [2.5, 0.4], [2.5, 0]], M.steel));
   const rot = new THREE.Group(); fil.add(rot);
   for (let i = 0; i < 18; i++) { const a = i / 18 * PI * 2, s = mesh(new THREE.CylinderGeometry(0.045, 0.045, 0.8, 14), M.bright, Math.cos(a) * 1.15, 2.15, Math.sin(a) * 1.15); rot.add(s, mesh(new THREE.CylinderGeometry(0.075, 0.03, 0.14, 14), M.blue, Math.cos(a) * 1.15, 1.72, Math.sin(a) * 1.15)); }
-  const pilot = mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 20), phys({ color: 0x331100, emissive: 0xff5a10, emissiveIntensity: 3 }), 0.8, 4.0, 0); fil.add(pilot);
+  const pilot = mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.3, 20), phys({ color: 0x331100, emissive: 0xff5a10, emissiveIntensity: 3 }), 0, 4.3, 0); fil.add(pilot);
 
   // overhead pipes
   [[4.9, 0.14, -9.6], [5.35, 0.1, -9.6], [5.8, 0.18, -9.8]].forEach(([yy, r, z]) => { const p = cylX(r, 70, M.tank); p.position.set(0, yy, z); g.add(p); for (let x = -30; x <= 30; x += 5) { const f = lathe([[-0.05, 0], [-0.05, r * 1.6], [0.05, r * 1.6], [0.05, 0]], M.steel, 32); f.position.set(x, yy, z); g.add(f); } });
 
-  // black studio: only the machine, the bottling line and the filler stay
-  g.children.forEach((o) => { o.visible = o === floor || o === reflector || o === line || o === fil; });
   return { g, reflector, sky, bottles, caps, labels, N, rot, pilot, line };
 }
 
@@ -340,13 +338,13 @@ function hats(scene) {
   const g = new THREE.Group(); g.position.set(10, 0, 0.6); scene.add(g);
   const dome = new THREE.LatheGeometry([[0.44, 0], [0.45, 0.03], [0.36, 0.05], [0.355, 0.1], [0.34, 0.2], [0.29, 0.3], [0.2, 0.37], [0.1, 0.4], [0.0001, 0.405]].map((p) => new THREE.Vector2(...p)), 48);
   const mk = (color, n) => { const m = phys({ color, roughness: 0.28, clearcoat: 1, clearcoatRoughness: 0.08, side: THREE.DoubleSide }); const a = new THREE.InstancedMesh(dome, m, n), b = new THREE.InstancedMesh(new THREE.TorusGeometry(0.35, 0.03, 12, 40, PI * 0.94).scale(1, 1.16, 1), m, n), c = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.4, 0.42, 0.028, 48, 1, false, -PI / 2, PI).scale(0.9, 1, 1.15), m, n); [a, b, c].forEach((i) => { i.castShadow = i.receiveShadow = true; i.frustumCulled = false; g.add(i); }); return [a, b, c]; };
-  return { g, tech: mk(0x2b2f36, 100), admin: mk(0xff7a2a, 20), born: { tech: [], admin: [] } };
+  return { g, tech: mk(0x0a47d6, 100), admin: mk(0xff7a2a, 20), born: { tech: [], admin: [] } };
 }
 
 function tickets(scene) {
   const jobs = ['Greased bearings', 'Replaced seal', 'Cleaned strainer', 'Vibration check', 'Replaced bearing', 'Changed oil', 'Tightened base bolts', 'Replaced coupling insert'];
   const texs = jobs.map((j, i) => canvasTex(320, 420, (c, w, h) => {
-    c.fillStyle = '#fbf8f1'; c.fillRect(0, 0, w, h); c.fillStyle = i === 4 ? '#ff7a2a' : '#24272c'; c.fillRect(0, 0, w, 74);
+    c.fillStyle = '#fbf8f1'; c.fillRect(0, 0, w, h); c.fillStyle = i === 4 ? '#ff7a2a' : '#0a3fc4'; c.fillRect(0, 0, w, 74);
     c.fillStyle = i === 4 ? '#1a0b02' : '#fff'; c.font = `700 32px ${FONT}`; c.fillText('Work order', 22, 49); c.fillStyle = '#11161d'; c.font = `700 36px ${FONT}`;
     const ws = j.split(' '); let l = '', yy = 130; ws.forEach((q) => { if (c.measureText(l + q).width > 270) { c.fillText(l, 22, yy); yy += 42; l = ''; } l += q + ' '; }); c.fillText(l, 22, yy);
     c.fillStyle = '#c9c4b8'; for (let k = 0; k < 4; k++) c.fillRect(22, yy + 44 + k * 34, 276 - k * 38, 11);
@@ -367,11 +365,11 @@ function tickets(scene) {
 }
 
 export function createWorld(renderer) {
-  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020409); scene.fog = new THREE.Fog(0x030304, 10, 17);
+  const scene = new THREE.Scene(); scene.background = new THREE.Color(0x020409); scene.fog = new THREE.FogExp2(0x050a14, 0.028);
   // studio softboxes, only seen in reflections
   const env = new THREE.Scene(); env.background = new THREE.Color(0x05070b);
   const soft = (x, y, z, w, h, c, k) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ color: new THREE.Color(c).multiplyScalar(k), side: THREE.DoubleSide })); m.position.set(x, y, z); m.lookAt(0, 0, 0); env.add(m); };
-  soft(0, 9, 1, 9, 2.4, 0xfff3e6, 11); soft(-9, 3, 5, 1.2, 9, 0xdbe3ee, 8); soft(9, 2, 6, 0.8, 9, 0xffb486, 6); soft(0, 3, -10, 18, 4, 0x9aa5b8, 1.6); soft(3, 6, 9, 4, 0.8, 0xffffff, 5); soft(0, -6, 0, 20, 20, 0x0b0e14, 1);
+  soft(0, 9, 1, 9, 2.4, 0xfff3e6, 11); soft(-9, 3, 5, 1.2, 9, 0x9fc4ff, 9); soft(9, 2, 6, 0.8, 9, 0xffc79a, 6); soft(0, 3, -10, 18, 4, 0x4f83e8, 2.4); soft(3, 6, 9, 4, 0.8, 0xffffff, 5); soft(0, -6, 0, 20, 20, 0x0b0e14, 1);
   const pm = new THREE.PMREMGenerator(renderer); scene.environment = pm.fromScene(env, 0.02).texture; pm.dispose();
 
   const hemi = new THREE.HemisphereLight(0x3c5e9e, 0x0a0806, 0.25); scene.add(hemi);
@@ -402,10 +400,7 @@ export function createWorld(renderer) {
   const dn = 700, dp = new Float32Array(dn * 3), ds = new Float32Array(dn); for (let i = 0; i < dn; i++) { dp.set([(rand() - 0.5) * 20, rand() * 7, (rand() - 0.6) * 14], i * 3); ds[i] = rand(); }
   const dg = new THREE.BufferGeometry(); dg.setAttribute('position', new THREE.BufferAttribute(dp, 3)); dg.setAttribute('s', new THREE.BufferAttribute(ds, 1));
   const dustM = new THREE.ShaderMaterial({ transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, uniforms: { t: { value: 0 }, d: { value: 0 }, px: { value: 1 } }, vertexShader: 'attribute float s;uniform float t,px;varying float a;void main(){vec3 p=position;p.y=mod(p.y+t*.05*(s+.3),7.);p.x+=sin(t*.2+s*40.)*.4;p.z+=cos(t*.17+s*30.)*.4;vec4 m=modelViewMatrix*vec4(p,1.);a=(.25+.75*s)*smoothstep(.8,2.5,-m.z)*exp(-length(p.xz)*.13);gl_PointSize=px*(5.+16.*s)/-m.z*2.;gl_Position=projectionMatrix*m;}', fragmentShader: 'uniform float d;varying float a;void main(){float r=length(gl_PointCoord-.5);gl_FragColor=vec4(mix(vec3(1.,.76,.5),vec3(1.,.6,.32),d)*smoothstep(.5,.0,r)*a*.4,1.);}' });
-  const backM = new THREE.ShaderMaterial({ depthWrite: false, fog: false, uniforms: { k: { value: 0 } }, vertexShader: 'varying vec2 u;void main(){u=uv;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}', fragmentShader: 'uniform float k;varying vec2 u;void main(){vec2 p=(u-vec2(.52,.2))*vec2(2.1,1.5);float g=exp(-dot(p,p)*2.6);gl_FragColor=vec4(vec3(.0022,.0024,.003)+vec3(.15,.143,.136)*g*k,1.);}' });
-  const backdrop = new THREE.Mesh(new THREE.PlaneGeometry(90, 34), backM); backdrop.position.set(2, 15, -17); backdrop.renderOrder = -5; scene.add(backdrop);
-  const dust = new THREE.Points(dg, dustM); dust.frustumCulled = false; dust.visible = false; scene.add(dust);
-  lamps.forEach((l) => { l.g.visible = false; }); bec.visible = false; pump.cable.visible = false;
+  const dust = new THREE.Points(dg, dustM); dust.frustumCulled = false; scene.add(dust);
 
-  return { scene, pump, hall, lamps, key, rim, sun, hemi, back, bec, becR, becL, becM, beamM, shaftM, dustM, backM, hats: hats(scene), tickets: tickets(scene) };
+  return { scene, pump, hall, lamps, key, rim, sun, hemi, back, bec, becR, becL, becM, beamM, shaftM, dustM, hats: hats(scene), tickets: tickets(scene) };
 }
