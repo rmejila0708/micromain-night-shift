@@ -221,6 +221,7 @@ function start() {
     W.becL.intensity = 0; W.beamM.uniforms.k.value = 0; W.shaftM.uniforms.k.value = 0; W.backM.uniforms.k.value = dawn; hall.reflector.material.uniforms.wet.value = 1;
     bloom.strength = mix(0.2, 0.1, dawn); grade.uniforms.t.value = still.matches ? 0 : now % 7; grade.uniforms.d.value = 1;
 
+    shade();
     // 38 work orders, thrown out of the tag and into orbit
     W.tickets.g.visible = ring > 0.01;
     if (ring > 0.01) W.tickets.list.forEach((c) => { const u = c.userData, d = clamp(ring * 1.7 - u.i * 0.018), e = 1 - (1 - d) ** 3, a = u.a + (still.matches ? 0 : now * 0.12) + (1 - e) * 2.4, R = 2.75 + (u.i % 3) * 0.32 - u.hov * 0.35; P.set(Math.cos(a) * R, 0.75 + (u.i / 38) * 2.7 + Math.sin(now * 0.7 + u.i) * 0.04, Math.sin(a) * R * 0.92); c.position.set(mix(-0.95, P.x, e), mix(1.98, P.y, e), mix(0.3, P.z, e)); c.scale.setScalar(Math.max(0.001, e * (1 + u.hov * 0.5) * (1 - pat * 0.45))); if (!phone) { const sx = (S.copy(c.position).project(cam).x + 1) / 2; c.scale.multiplyScalar(Math.max(0.001, ss(0.4, 0.5, sx))); S.setScalar(1); } c.material.emissiveIntensity = 0.28 * (1 - pat * 0.97); c.material.color.setScalar(1 - pat * 0.9); c.lookAt(mix(P.x * 3, cam.position.x, 0.35 + u.hov * 0.65), P.y + (cam.position.y - P.y) * u.hov, mix(P.z * 3, cam.position.z, 0.35 + u.hov * 0.65)); });
@@ -250,6 +251,13 @@ function start() {
     first = false;
   }
 
+  const shades = [...document.querySelectorAll('#shade i')];
+  const says = chapters.map((c) => c.querySelector('.say'));
+  function shade() {
+    const o = [0, 0, 0], small = w < 800;
+    chapters.forEach((c, i) => { const top = tops[i] - scrollY, see = clamp((Math.min(top + c.offsetHeight, h) - Math.max(top, 0)) / h); if (says[i] && i < 7) says[i].style.opacity = (1 - clamp((h - top - c.offsetHeight) / h * 2.4 - 0.1)).toFixed(3); o[i === 6 || (small ? i === 5 : i === 7) ? 2 : i === 3 ? 1 : 0] += see; });
+    shades.forEach((el, i) => { el.style.opacity = Math.min(1, o[i]).toFixed(3); });
+  }
   function covered() { const a = opaque.getBoundingClientRect(); return a.top <= 0 && a.bottom >= h; }
   function frame(t) {
     requestAnimationFrame(frame); const raw = t - prev; prev = t; if (document.hidden || covered()) return;
