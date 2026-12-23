@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroMain night shift</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
+<style>
+:root{--ink:#0a1020;--paper:#fff;--blue:#0a3aa8;--orange:#ff7a2a}
+*{box-sizing:border-box;min-width:0}
+html{background:#04070d}
+body{margin:0;font:400 18px/1.55 Archivo,Arial,sans-serif;color:#fff;overflow-x:clip}
+h1,h2,h3{font-variation-settings:"wdth" 112;font-weight:750;line-height:1;letter-spacing:-.03em;margin:0;text-wrap:balance}
+p{margin:0}a{color:inherit}
+:focus-visible{outline:3px solid var(--orange);outline-offset:4px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:4px;border:0;background:var(--orange);color:#190a01;font:650 18px Archivo,Arial,sans-serif;text-decoration:none;cursor:pointer}
+.btn:hover{background:#ff9450}.line{background:rgba(4,7,13,.45);color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}.line:hover{background:rgba(255,255,255,.16)}
+.in{width:min(1240px,100% - 48px);margin-inline:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"./three.module.min.js"}}</script>
+</head>
+<body>
+<style>
+#price>div::before{background:linear-gradient(90deg,rgba(3,6,12,.94),rgba(3,6,12,.8) 34%,transparent 60%)}
+#stage{position:fixed;inset:0;width:100%;height:100vh;height:100lvh;display:block;touch-action:pan-y}
+#veil{position:fixed;inset:0;background:#04070d;transition:opacity 1.4s;pointer-events:none}.ready #veil{opacity:0}
+header{position:absolute;z-index:4;top:0;left:0;right:0}header .in{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:22px}
+header img{width:168px;height:auto;display:block}header nav{display:flex;gap:30px}header nav a{text-decoration:none;padding:10px 0;font-weight:550}header nav a:hover{text-decoration:underline;text-underline-offset:6px}
+#story{position:relative;z-index:1}
+.ch{height:170vh;position:relative}.ch>div{position:sticky;top:0;height:100vh;height:100svh;display:flex;align-items:center;pointer-events:none}
+.ch>div::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,12,.86),rgba(3,6,12,.6) 30%,transparent 58%)}
+.ch .in{position:relative}.say{width:min(500px,100%);display:grid;gap:22px;justify-items:start}.say>*{pointer-events:auto}
+.say h1{font-size:clamp(44px,min(6.1vw,10.4vh),108px);line-height:.92;width:min(6.4em,92vw)}.say h2{font-size:clamp(34px,min(4.4vw,8vh),68px);line-height:.97;width:min(620px,92vw)}
+.say p{font-size:20px;color:#e3e9f5;max-width:460px;text-shadow:0 1px 12px rgba(3,6,12,.7)}.ch .b{display:none}.late .a,.done .a{display:none}.late .b,.done .b{display:block}.long{height:280vh}#apart{height:210vh}#fit{height:230vh}.row{display:flex;flex-wrap:wrap;gap:12px}
+#hud{position:fixed;z-index:2;right:24px;bottom:24px;display:flex;align-items:center;gap:18px;padding:10px 10px 10px 20px;background:rgba(4,7,13,.78);border-radius:6px}
+#clock{font-variation-settings:"wdth" 112;font-weight:700;font-size:24px;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+#state{font-size:15px;color:#ffb48a;white-space:nowrap}#state[data-ok=true]{color:#a9cbff}#skip{font-size:16px;padding:10px 2px}#hud .btn{min-height:44px;font-size:16px;padding:0 18px}
+.pin{position:fixed;z-index:2;left:0;top:0;visibility:hidden}
+#scan{border:0;background:none;padding:0;color:#fff;cursor:pointer;width:0;height:0}
+#scan i{position:absolute;width:var(--s,90px);height:var(--s,90px);transform:translate(-50%,-50%);border-radius:6px;box-shadow:0 0 0 2.5px var(--orange),0 0 0 9px rgba(255,122,42,.25);overflow:hidden}
+#scan i::after{content:"";position:absolute;left:0;right:0;height:3px;background:#ffb27d;box-shadow:0 0 16px 5px var(--orange);animation:scan 1.7s ease-in-out infinite alternate}@keyframes scan{from{top:4%}to{top:94%}}
+#scan b{position:absolute;top:calc(var(--s,90px)/2 + 12px);left:calc(var(--s,90px)/-2);white-space:nowrap;background:var(--orange);color:#190a01;font:650 16px Archivo,Arial,sans-serif;padding:11px 14px;border-radius:4px}
+#hotpin span{position:absolute;bottom:14px;left:0;white-space:nowrap;background:#fff;color:var(--ink);font-weight:650;font-size:16px;padding:8px 12px;border-radius:4px}#hotpin span::after{content:"";position:absolute;left:0;top:100%;width:2px;height:34px;background:#fff}
+#partname{position:fixed;z-index:3;left:0;top:0;pointer-events:none;opacity:0;background:#fff;color:var(--ink);font-weight:650;font-size:16px;padding:7px 12px;border-radius:4px;transition:opacity .15s}#partname.on{opacity:1}
+.hand{cursor:crosshair}.drag{cursor:grabbing;user-select:none}
+.fine{font-size:15px!important;color:#c3cde0!important}
+.flat #stage{background:radial-gradient(90% 70% at 70% 45%,#0f3fa8,#04070d 70%)}.flat #veil,.flat .pin,.flat #sound,.flat #hud,.flat #hold,.flat #holdnote{display:none}.flat .ch{height:auto}.flat .ch>div{position:static;height:auto;padding:110px 0 40px}
+@media (max-width:799px){#dawn>div::before,#price>div::before{background:linear-gradient(0deg,rgba(3,6,12,.96),rgba(3,6,12,.9) 60%,transparent 82%)!important}#price h2{font-size:27px!important}#price .say{gap:9px}#price .rng input{height:32px}#price .rng label{font-size:16px}#price .rng input{height:36px}header nav{display:none}.ch>div{align-items:flex-end;padding-bottom:104px}.ch>div::before{background:linear-gradient(0deg,rgba(3,6,12,.94),rgba(3,6,12,.72) 42%,transparent 66%)}.say{gap:16px}.say p{font-size:17px;line-height:1.45}.btn{min-height:50px;padding:0 20px;font-size:17px}#hud{left:12px;right:12px;bottom:12px;justify-content:space-between;padding-left:16px;gap:10px}#state{display:none}}
+</style>
+<canvas id="stage" aria-label="3D view of a pump in a bottling plant at night" role="img"></canvas><div id="veil"></div>
+<header><div class="in"><a href="#top" aria-label="MicroMain home"><img src="logo-white.png" alt="MicroMain" width="372" height="52"></a><nav aria-label="Main"><a href="#price">Pricing</a><a href="#proof">Results</a><a href="#say">Industries</a><a href="#setup">Services</a><a href="#ask">Questions</a><a href="https://micromain.com/free-trial/">Free trial</a></nav></div></header>
+<div id="hud"><span id="clock">2:47 a.m.</span><span id="state">Pump 7 noisy</span><a id="skip" href="#proof">Results</a><a class="btn" href="https://micromain.com/book-a-demo/">Book a demo</a></div>
+<button id="scan" class="pin" type="button" aria-label="Scan the tag to see past work orders"><i></i><b>Scan the tag</b></button>
+<div id="hotpin" class="pin"><span>Worn bearing</span></div>
+<div id="partname" aria-hidden="true"></div>
+
+<main id="top">
+<div id="story">
+<section class="ch" data-ch><div><div class="in"><div class="say">
+<h1>Less downtime.<br>More possibility.</h1>
+<p>Bring your work orders, assets and maintenance teams together with MicroMain CMMS/EAM.</p>
+<div class="row"><a class="btn" href="https://micromain.com/book-a-demo/">Book a demo</a><button id="sound" class="btn line" type="button" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5v5h3l4.5 3.5V4L6 7.5zM13.5 7a4 4 0 0 1 0 6M15.8 4.5a7.5 7.5 0 0 1 0 11"/></svg><span>Hear Pump 7</span></button></div>
+<p class="fine">It’s 2:47 a.m. and Pump 7 is making a noise. Scroll to see how MicroMain handles it. Sample data.</p>
+</div></div></div></section>
+
+<style>
+.card{width:min(380px,100%);background:#fff;color:var(--ink);border-radius:8px;padding:20px 22px;display:grid;gap:12px;box-shadow:0 30px 70px rgba(0,0,0,.5)}.card strong{font-size:22px;letter-spacing:-.02em;line-height:1.2}.card span{display:flex;justify-content:space-between;gap:12px;border-top:1px solid #d9dde6;padding-top:12px;font-size:16px}.card em{font-style:normal;color:#4c566b}.cal{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,1fr);gap:4px}.cal li{background:#eceff5;border-radius:3px;font-size:14px;text-align:center;padding:5px 0;color:#4c566b}.cal .on{background:var(--blue);color:#fff;font-weight:650}.card b{font-weight:650;text-align:right}
+</style>
+<section class="ch" data-ch><div><div class="in"><div class="say">
+<h2>Keep work moving. Wherever work happens.</h2>
+<p>Get more done. Give your team the tools to plan, assign and complete maintenance work faster.</p>
+<div class="card"><strong>“Pump 7 sounds like gravel.”</strong><span><em>Sent by a Requester, free</em><b>2:49 a.m.</b></span><span><em>Became</em><b>Work order WO-2207</b></span><span><em>Assigned to</em><b>Crew B</b></span></div>
+</div></div></div></section>
+
+<section class="ch long" data-ch><div><div class="in"><div class="say">
+<h2 class="a">Everything maintenance needs. Connected.</h2><h2 class="b">Stay in control.</h2>
+<p class="a">QR and barcode tracking: scan the pump and see its 38 past work orders. Touch or point at any card.</p><p class="b">Keep assets, parts and performance in sight across every site and shift. Pump 7’s record shows the same bearing, for the third time.</p>
+</div></div></div></section>
+
+<section class="ch" data-ch id="apart"><div><div class="in"><div class="say">
+<h2>One platform.<br>Every moving part.</h2>
+<p id="partinfo" aria-live="polite">Enterprise asset management keeps meters, downtime and service history on one record. Touch or point at any part.</p>
+</div></div></div></section>
+<style>#apart>div{align-items:flex-end;padding-bottom:104px}#apart>div::before{background:linear-gradient(0deg,rgba(3,6,12,.9),rgba(3,6,12,.6) 26%,transparent 48%)}#apart .say{width:100%;grid-template-columns:auto minmax(0,400px);justify-content:start;align-items:end;column-gap:44px}#apart h2{width:9.4em;font-size:clamp(30px,min(3.2vw,6vh),48px)}#apart p{min-height:94px}@media(max-width:799px){#apart>div{padding-bottom:104px}#apart .say{grid-template-columns:1fr}}
+#hold{position:relative;overflow:hidden;min-height:76px;padding:0 34px;font-size:22px;touch-action:none;user-select:none;-webkit-user-select:none;background:#fff;color:var(--ink)}#hold::before{content:"";position:absolute;inset:0;background:var(--orange);transform-origin:0 0;transform:scaleX(var(--f,0))}#hold span{position:relative}.done #hold{display:none}</style>
+
+<section class="ch" data-ch id="fit"><div><div class="in"><div class="say">
+<h2 class="a">Built for the people who keep everything running.</h2><h2 class="b">Less downtime.</h2>
+<p class="a">That’s you tonight. Parts and inventory shows a spare bearing in stock, so fit it.</p>
+<button id="hold" class="btn" type="button"><span>Press and hold</span></button>
+<p id="holdnote" class="fine" aria-live="polite">Or keep scrolling and Crew B will do it.</p>
+</div></div></div></section>
+
+<section class="ch" data-ch id="dawn"><div><div class="in"><div class="say">
+<h2>Make maintenance a better investment.</h2>
+<p>6:00 a.m. Line 2 is running, the repair has a cost against it, and the next check is planned before equipment fails.</p>
+<div class="card"><strong>WO-2207 closed, $84</strong><span><em>Labor</em><b>2 hours, $46</b></span><span><em>Bearing</em><b>$38, reordered</b></span><span><em>Preventive maintenance</em><b>Every 90 days</b></span><ol class="cal" aria-label="Checks due in January, April, July and October"><li class="on">Jan</li><li>Feb</li><li>Mar</li><li class="on">Apr</li><li>May</li><li>Jun</li><li class="on">Jul</li><li>Aug</li><li>Sep</li><li class="on">Oct</li><li>Nov</li><li>Dec</li></ol></div>
+</div></div></div></section>
+
+<style>
+#price .say{width:min(500px,100%);gap:clamp(10px,1.9vh,22px)}#price h2{font-size:clamp(30px,min(3.6vw,6vh),56px)}#price .rng input{height:36px}.rng{width:100%;display:grid;gap:2px}.rng label{display:flex;justify-content:space-between;font-size:18px}.rng output{font-weight:700}.rng input{width:100%;height:44px;margin:0;accent-color:var(--orange);cursor:pointer}
+#total{font-variation-settings:"wdth" 112;font-weight:750;font-size:clamp(52px,6vw,88px);line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums}#total+small{font-size:18px;margin-left:10px}
+</style>
+<section class="ch" data-ch id="price"><div><div class="in"><div class="say">
+<h2>Two licenses. One simple rule.</h2>
+<p>Requesters are always free, with no limit.</p>
+<div class="rng"><label for="techs">Technicians, $588 each a year<output id="techs-o" for="techs">8</output></label><input id="techs" type="range" min="1" max="100" value="8"></div>
+<div class="rng"><label for="admins">Admins, $1,248 each a year<output id="admins-o" for="admins">2</output></label><input id="admins" type="range" min="1" max="20" value="2"></div>
+<div class="rng"><label for="rate">Technician labor cost per hour<output id="rate-o" for="rate">$23</output></label><input id="rate" type="range" min="15" max="90" value="23"></div>
+<div><span id="total">$7,200</span><small>a year</small></div>
+<p>That’s the same as <strong id="even">46 minutes</strong> of each technician’s time a week.</p>
+<div class="row"><a class="btn" href="https://micromain.com/free-trial/">Start a free trial</a></div>
+<p class="fine">No credit card. Licenses only, billed annually. Training, implementation and data migration are not included.</p>
+</div></div></div></section>
+</div>
+
+<style>
+#after{position:relative;z-index:3;background:#fff;color:var(--ink)}
+#proof{background:var(--orange);color:#190a01;padding:clamp(80px,10vw,150px) 0}#proof h2{font-size:clamp(34px,4vw,56px);margin-bottom:clamp(40px,6vw,80px);max-width:14em}
+.names{display:flex;flex-wrap:wrap;gap:14px 44px;border-top:2px solid #190a01;padding-top:34px;font-size:clamp(22px,2.4vw,32px);letter-spacing:-.02em}.aw{margin-top:34px;font-size:18px;max-width:46em}.big{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:end;gap:12px 48px;padding:26px 0;border-top:2px solid #190a01}.big b{font-variation-settings:"wdth" 100;font-weight:800;font-size:clamp(64px,13vw,196px);line-height:.84;letter-spacing:-.055em}.big p{font-size:20px;max-width:24em;padding-bottom:8px}
+@media(max-width:799px){.big{grid-template-columns:1fr}}
+#say{padding:clamp(80px,10vw,150px) 0}.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:48px}.tabs button{min-height:48px;padding:0 20px;border-radius:4px;border:1.5px solid var(--ink);background:none;color:var(--ink);font:600 17px Archivo,Arial,sans-serif;cursor:pointer}.tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+#q{margin:0;font-variation-settings:"wdth" 108;font-weight:650;font-size:clamp(30px,4.6vw,68px);line-height:1.06;letter-spacing:-.03em;min-height:2.2em;text-wrap:balance}#who{margin-top:34px;font-size:21px;max-width:38em;min-height:7em}#say h2{font-size:clamp(34px,4vw,56px);margin-bottom:34px}@media(max-width:799px){#q{min-height:4.4em}#who{min-height:11em}}
+</style>
+<div id="after">
+<section id="proof"><div class="in"><h2>Trusted by customers worldwide</h2>
+<div class="big"><b>52%</b><p>lower maintenance costs at Mammoth, a manufacturer. <a href="https://micromain.com/case-studies/">Read the case study</a></p></div>
+<div class="big"><b>$225K</b><p>saved a year at Miami-Dade County, with fewer staff needed to process service tickets.</p></div>
+<div class="big"><b>60 a day</b><p>work orders at Adiant Group when three hurricanes hit its 58 retail sites in six weeks.</p></div>
+<p class="names"><b>Newell Brands</b><b>Winpak</b><b>U.S. Army</b><b>Teledyne</b><b>Baha Mar</b></p>
+<p class="aw"><strong>Recognized for quality. Trusted by teams.</strong> Top Performer, Featured Customers. Quality Choice, Crozdesk Top Ranked Solution 2022. Trusted Vendor, Crozdesk High Market Presence 2022.</p>
+</div></section>
+<section id="say"><div class="in"><h2>Built for your world.</h2><div class="tabs" role="group" aria-label="Choose an industry"></div><p id="q" aria-live="polite"></p><p id="who"></p></div></section>
+<style>
+#setup{background:var(--blue);color:#fff;padding:clamp(80px,10vw,150px) 0}#setup .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:64px 80px}#setup h2{font-size:clamp(34px,4vw,56px);margin-bottom:34px}#setup li{padding:18px 0;border-top:1.5px solid rgba(255,255,255,.35);font-size:19px}#setup ul{list-style:none;margin:0;padding:0}
+#ask{padding:clamp(80px,10vw,150px) 0}#ask .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:40px 80px;align-items:start}#ask h2{font-size:clamp(34px,4vw,56px)}details{border-top:1.5px solid var(--ink)}details:last-child{border-bottom:1.5px solid var(--ink)}summary{cursor:pointer;padding:20px 0;font-weight:650;font-size:20px}details p{padding:0 0 24px;color:#3b455a}
+#end{position:relative;z-index:1;height:100vh;height:100svh;display:flex;align-items:center}#end::before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(3,6,12,.86),rgba(3,6,12,.55) 32%,transparent 62%)}#end .in{position:relative}@media(max-width:799px){#end{align-items:flex-end;padding-bottom:110px}#end::before{background:linear-gradient(0deg,rgba(3,6,12,.94),rgba(3,6,12,.72) 42%,transparent 70%)}}
+footer{position:relative;z-index:3;background:#04070d;padding:44px 0;font-size:16px;color:#c3cde0}footer .in{display:flex;flex-wrap:wrap;gap:16px 40px;justify-content:space-between}footer a{padding:6px 0}
+</style>
+<section id="setup"><div class="in"><div><h2>Right-sized for SMBs. Ready for enterprise.</h2><ul><li><strong>SSO.</strong> Single sign-on for secure, centralized access.</li><li><strong>API.</strong> Connect MicroMain to the systems you already run.</li><li><strong>InsightStream.</strong> Live data, refreshed in as little as 15 seconds, in the BI tool you already use.</li><li><strong>Multi-site, multi-country.</strong> Customers run 40+ sites on one MicroMain system.</li></ul></div>
+<div><h2>Software is only the start.</h2><ul><li><strong>Implementation.</strong> Get up and running quickly with a plan tailored to your operations.</li><li><strong>Training.</strong> Build confidence and drive adoption with hands-on, role-based training.</li><li><strong>Data migration.</strong> Move your existing asset, work order and inventory data safely and efficiently.</li></ul><p class="yrs">30+ years in maintenance software. Stable ownership.</p></div></div></section>
+<style>.yrs{margin-top:28px;font-size:22px;font-weight:650}#ai{background:#0a1020;color:#fff;padding:clamp(80px,9vw,130px) 0}#ai .in{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(420px,100%),1fr));gap:36px 80px;align-items:start}#ai h2{font-size:clamp(34px,4vw,56px)}#ai p{font-size:19px;color:#d5dceb}</style>
+<section id="ai"><div class="in"><h2>AI that helps your team, with people in charge.</h2><p>Duplicate Detection for Service Requests is in active development. A Chat Assistant, a Natural-Language PM Builder, NLP Commands and Computer Vision Inspection are coming soon. Every feature suggests or drafts, and a person reviews and confirms.</p></div></section>
+<section id="ask"><div class="in"><h2>Frequently asked questions</h2><div>
+<details open><summary>What is a CMMS?</summary><p>A computerized maintenance management system (CMMS) is software that helps you plan, track and report on maintenance work, assets, parts and labor.</p></details>
+<details><summary>Will it be too hard for my maintenance team to use?</summary><p>MicroMain is designed to be easy for maintenance teams to pick up, and hands-on, role-based training helps your team get comfortable quickly.</p></details>
+<details><summary>How do we move all of our data into a new CMMS?</summary><p>We build an implementation plan around your operations and can migrate your existing asset, work order and inventory data for you.</p></details>
+<details><summary>Is the mobile app included?</summary><p>Yes. Admin and Technician licenses both include the MicroMain Global mobile app at no extra cost.</p></details>
+<details><summary>Are Requesters really free?</summary><p>Yes. Requesters can submit and track service requests at no cost, and there is no limit on how many you add.</p></details></div></div></section>
+</div>
+<section id="end" data-ch><div class="in"><div class="say"><h2>Make your next workday work better.</h2><p>Walk through MicroMain with one of our software experts, or try it with your own data.</p><div class="row"><a class="btn" href="https://micromain.com/book-a-demo/">Book a demo</a><a class="btn line" href="https://micromain.com/free-trial/">Start a free trial</a></div><p>Or call <a href="tel:+15123283235">(512) 328-3235</a></p></div></div></section>
+</main>
+<footer><div class="in"><span>3267 Bee Caves Rd, Suite 107-230, Austin, TX 78746</span><a href="https://micromain.com/cmms-software/">CMMS software</a><a href="https://micromain.com/pricing/">Pricing</a><a href="https://micromain.com/case-studies/">Case studies</a><a href="https://micromain.com/contact/">Contact and support</a><span>© 2026 MicroMain Corp.</span></div></footer>
+<script>
+{
+const Q=[['Manufacturing','Keep production equipment reliable and running at peak.','Mammoth reduced its overall maintenance costs by 52% with a maintenance management system.'],
+['Facilities','Manage buildings, systems and critical assets with confidence.','“MicroMain is helping us get more work done while minimizing adding staff.” Chris Hoppe, National Management Resources Corporation'],
+['Education','Maintain safe, efficient and ready-to-learn environments.','“MicroMain helps me see exactly what’s going on at every school and with each maintenance shop. The reports alone are worth their weight in gold.” Dennis Ziegler, Santa Ana Unified School District'],
+['Government and public safety','Run buildings, fleet and public works assets from one system.','“Based on a cost/benefit analysis, we chose MicroMain over all the other CMMS computerized maintenance management systems.” Neil Reed, Virginia Department of Transportation'],
+['Military and defense','Facilities, vehicles and equipment kept mission ready.','Track every building, vehicle and piece of equipment on a base, with inspection and repair history on each asset.'],
+['Healthcare and senior living','Keep critical systems running for patients and residents.','“Not only was it user-friendly and more comprehensive, MicroMain’s system was a lot less expensive than our previous CMMS.” David Adcock, Riddle Memorial Hospital'],
+['Hospitality and resorts','Keep guest-facing spaces and equipment in top shape.','Turn guest complaints into work orders, keep pools, kitchens and HVAC on PM schedules, and see what each property costs to run.'],
+['Transit and transportation','Keep rail cars, fleets and stations on schedule.','“I also like working with MicroMain, because each time I call, they make me feel like I am the only customer they have.” Trevis Gardner, Metropolitan Knoxville Airport'],
+['Parks, zoos and attractions','Maintain rides, exhibits and grounds without the guesswork.','Schedule rides, exhibits, grounds and facilities in one place, with safety checks logged and easy to find.']];
+const T=document.querySelector('.tabs'),q=document.getElementById('q'),who=document.getElementById('who');
+const show=i=>{q.textContent=Q[i][1];who.textContent=Q[i][2];[...T.children].forEach((b,j)=>b.setAttribute('aria-pressed',i===j))};
+Q.forEach((x,i)=>{const b=document.createElement('button');b.type='button';b.textContent=x[0];b.onclick=()=>show(i);T.append(b)});show(0);
+const g=i=>document.getElementById(i),crew=window.crew={tech:8,admin:2};
+const price=()=>{crew.tech=+g('techs').value;crew.admin=+g('admins').value;const r=+g('rate').value,t=crew.tech*588+crew.admin*1248,m=Math.ceil(t/52/crew.tech/r*60),h=Math.floor(m/60);
+g('techs-o').textContent=crew.tech;g('admins-o').textContent=crew.admin;g('rate-o').textContent='$'+r;g('total').textContent='$'+t.toLocaleString('en-US');g('even').textContent=(h?h+(h===1?' hour ':' hours '):'')+(m%60||!h?m%60+' minutes':'')};
+['techs','admins','rate'].forEach(i=>g(i).addEventListener('input',price));price();
+}
+</script>
+<script type="module" src="main.js" onerror="document.documentElement.classList.add('flat')"></script>
+</body>
+</html>
