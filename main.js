@@ -76,8 +76,8 @@ function start() {
     [3.72, [1.7, 2.7, 3.7], [0.75, 2.2, 0.5], 34, 0.18],
     [4.0, [2.7, 2.2, 5.9], [0.45, 1.6, 0.1], 36, 0.18],
     [4.4, [3.2, 1.9, 6.6], [0.2, 1.4, 0], 36, 0.18],
-    [5.0, [5.6, 1.7, 12.0], [-0.6, 2.7, -4], 42, 0.12],
-    [5.5, [4.2, 1.5, 11.4], [-0.6, 2.7, -4], 42, 0.12],
+    [5.0, [4.9, 1.6, 10.2], [-0.1, 2.0, -1.5], 38, 0.16],
+    [5.5, [3.7, 1.4, 9.7], [-0.1, 2.0, -1.5], 38, 0.16],
     [6.0, [12.5, 4.2, 9.6], [10, 0.5, 0.4], 32, 0.19],
     [6.93, [12.5, 4.2, 9.6], [10, 0.5, 0.4], 32, 0.19],
     [7.0, [-5.1, 0.95, 8.3], [0.1, 1.5, 0], 31, 0.22],
@@ -172,7 +172,7 @@ function start() {
   const times = [[0, 167], [1, 169], [2, 178], [3, 200], [4, 262], [4.5, 285], [5, 360], [20, 360]];
   const h1 = $('h1'), clock = $('#clock'), state = $('#state'); let last = '';
 
-  let forceT = null; const bM = new THREE.Matrix4(), BQ = new THREE.Quaternion(); let belt = 0, prev = performance.now(), slow = 0, frames = 0, first = true, tnow = 0;
+  let forceT = null; const white = new THREE.Color(0xffffff); const bM = new THREE.Matrix4(), BQ = new THREE.Quaternion(); let belt = 0, prev = performance.now(), slow = 0, frames = 0, first = true, tnow = 0;
   const opaque = $('#after'), final = chapters[chapters.length - 1];
 
   function update(dt, now) {
@@ -201,26 +201,25 @@ function start() {
     const rot = dt * speed * 17; if (!still.matches) { pump.spin.forEach((s) => { s.rotation.x += rot * (s === pump.old.balls || s === pump.spin[6] ? 0.4 : 1); }); if (exp > 0.8) { old.balls.rotation.x += dt * 0.5; bNew.children[0].children[2].rotation.x += dt * 1.5; } }
     const shake = still.matches ? 0 : speed * (bad > 0 ? 1 : 0.06) * (1 - exp); pump.root.position.set(Math.sin(now * 61) * 0.0035 * shake, Math.sin(now * 83) * 0.003 * shake, 0);
     pump.needle.rotation.z = mix(1.9, -0.7, speed) + (still.matches ? 0 : Math.sin(now * 23) * 0.09 * shake + Math.sin(now * 3) * 0.02);
-    pump.cable.visible = exp < 0.02; pump.sight.material.emissiveIntensity = 0.4 + speed * 0.5;
+    pump.sight.material.emissiveIntensity = 0.4 + speed * 0.5;
 
     // line 2
     belt = (belt + (still.matches ? 0 : dt * speed * 1.5)) % 0.34; const N = hall.N;
     for (let i = 0; i < N; i++) { const x = (i - N / 2) * 0.34 + belt; P.set(x, 1.17, 0); bM.compose(P, BQ, S); hall.bottles.setMatrixAt(i, bM); P.y = 1.17 + 0.64; bM.compose(P, BQ, S.setScalar(x > 4.6 ? 1 : 0.0001)); hall.caps.setMatrixAt(i, bM); P.y = 1.17 + 0.2; S.setScalar(1); bM.compose(P, BQ, S); hall.labels.setMatrixAt(i, bM); }
     hall.bottles.instanceMatrix.needsUpdate = hall.caps.instanceMatrix.needsUpdate = hall.labels.instanceMatrix.needsUpdate = true;
     if (!still.matches) hall.rot.rotation.y -= dt * speed * 1.2;
-    hall.pilot.material.emissive.setHex(speed > 0.5 && fixed > 0.5 ? 0x2f8cff : 0xff5a10);
+    hall.pilot.material.emissive.setHex(speed > 0.5 && fixed > 0.5 ? 0xdfe8ff : 0xff5a10);
 
-    // light: night to morning
-    hall.sky.uniforms.d.value = dawn; const inHats = p > 5.55 && p < 6.965, dim = 1 - quiet * 0.93 - (fixed < 0.985 ? fixed * 0.4 : 0);
-    W.sun.intensity = dawn * 11; W.sun.position.x = -15 + (inHats ? 8 : 0); W.sun.target.position.x = inHats ? 8 : 0; W.sun.castShadow = dawn > 0.01;
-    W.hemi.intensity = mix(0.22, 1.5, dawn); W.hemi.color.setHex(0x3c5e9e).lerp(new THREE.Color(0xdde8ff), dawn * 0.85);
-    scene.environmentIntensity = mix(0.34, 0.85, dawn); scene.fog.color.setRGB(mix(0.012, 0.5, dawn * dawn), mix(0.024, 0.36, dawn * dawn), mix(0.055, 0.3, dawn * dawn)); scene.fog.density = mix(0.03, 0.01, dawn); scene.background.copy(scene.fog.color);
-    const lampK = mix(1, 0.12, dawn) * dim; W.key.intensity = mix(190, 60, dawn) * dim; W.rim.intensity = mix(170, 40, dawn) * dim; scene.environmentIntensity *= 1 - quiet * 0.8; W.back.forEach((b) => { b.intensity = 60 * lampK; });
-    if (inHats) { W.key.position.set(11, 9, 6); W.key.target.position.set(10, 0, 0); W.key.intensity = 220; } else { W.key.position.set(-0.3, 6.6, 2.2); W.key.target.position.set(0, 0.8, 0); }
-    W.lamps.forEach((l) => { l.cm.uniforms.t.value = now; l.cm.uniforms.k.value = lampK; l.bulbM.color.setRGB(9 * mix(1, 0.35, dawn), 6.2 * mix(1, 0.35, dawn), 3.6 * mix(1, 0.35, dawn)); });
-    W.becR.rotation.y = still.matches ? 0.6 : now * 2.6; W.becL.intensity = 240 * alarm; W.beamM.uniforms.k.value = alarm; W.becM.emissiveIntensity = 0.1 + alarm * (3 + Math.sin(now * 5.2) * 2);
-    W.shaftM.uniforms.k.value = dawn; W.shaftM.uniforms.t.value = now; W.dustM.uniforms.t.value = now; W.dustM.uniforms.d.value = dawn; hall.reflector.material.uniforms.wet.value = mix(1, 0.7, dawn);
-    bloom.strength = mix(0.45, 0.2, dawn); grade.uniforms.t.value = still.matches ? 0 : now % 7; grade.uniforms.d.value = dawn;
+    // light: a black studio. Orange edge light means trouble; white light means running.
+    const inHats = p > 5.55 && p < 6.965, dim = 1 - quiet * 0.95 - (fixed < 0.985 ? fixed * 0.45 : 0), warn = still.matches ? 0.85 : 0.8 + Math.sin(now * 4.6) * 0.2;
+    scene.environmentIntensity = (mix(1.2, 1.5, dawn) + exp * 0.75) * dim; W.hemi.color.setHex(0xffffff); W.hemi.intensity = mix(0.3, 0.8, dawn) * dim;
+    W.key.color.setHex(0xffffff); W.key.angle = 0.85; W.key.penumbra = 1; W.key.intensity = (mix(330, 560, dawn) + exp * 260) * dim; W.key.distance = 24;
+    if (inHats) { W.key.position.set(8, 9, 5); W.key.target.position.set(10, 0, 0); } else { W.key.position.set(-2.6, 7.2, 3.6); W.key.target.position.set(0, 0.8, 0); }
+    W.rim.color.setHex(0xff6a1f).lerp(white, dawn); W.rim.intensity = mix(alarm * 260 * warn, 230, dawn);
+    W.sun.castShadow = false; W.sun.color.setHex(0xffffff); W.sun.position.set(-8, 12, 7); W.sun.intensity = dawn * 1.5;
+    W.back.forEach((b) => { b.color.setHex(0xffffff); b.position.y = 4.2; b.position.z = -4.6; b.intensity = mix(3, 95, dawn) * dim; });
+    W.becL.intensity = 0; W.beamM.uniforms.k.value = 0; W.shaftM.uniforms.k.value = 0; W.backM.uniforms.k.value = dawn; hall.reflector.material.uniforms.wet.value = 1;
+    bloom.strength = mix(0.2, 0.1, dawn); grade.uniforms.t.value = still.matches ? 0 : now % 7; grade.uniforms.d.value = 1;
 
     // 38 work orders, thrown out of the tag and into orbit
     W.tickets.g.visible = ring > 0.01;
@@ -238,9 +237,10 @@ function start() {
 
     W.tickets.trio.forEach((c, k) => { c.visible = pat > 0.01; if (!c.visible) return; const fr = P.set(0, 0, -1).applyQuaternion(cam.quaternion).clone(), rt2 = P.set(1, 0, 0).applyQuaternion(cam.quaternion).clone(), e = clamp(pat * 1.5 - k * 0.2), z = (phone ? 4.6 : 3.7); c.position.copy(cam.position).addScaledVector(fr, z).addScaledVector(rt2, (k - 1) * (phone ? 0.03 : 0.68)); c.position.y += -0.02 + (1 - ss(0, 1, e)) * -1.8 + (phone ? 0.38 - k * 0.3 : 0.05); c.renderOrder = 20 + k; c.quaternion.copy(cam.quaternion); c.scale.setScalar(phone ? 1.08 : 1); });
     const tr = speed * (fixed > 0.5 || still.matches ? 0 : 1) * (p < 1 ? 1 : 0); h1.style.fontVariationSettings = `"wdth" ${(110 + Math.sin(now * 46) * 1.1 * tr).toFixed(2)}`;
+    { const d = cam.position.distanceTo(ct); scene.fog.near = d + mix(1.5, 5, dawn); scene.fog.far = d + mix(8.5, 24, dawn); scene.fog.color.setRGB(0.003 + dawn * 0.016, 0.003 + dawn * 0.0165, 0.004 + dawn * 0.018); scene.background.setRGB(0.0022, 0.0024, 0.003); }
     // pins
     pins[1][1].copy(pump.bOld.position).add(P.set(0.5, 0.3, 0)); if (fixed > 0) pins[1][1].y = 9;
-    pins.forEach(([el, at, a]) => { const o = clamp(a(p)); el.style.opacity = o; el.style.visibility = o < 0.05 ? 'hidden' : 'visible'; P.copy(at).project(cam); el.style.transform = `translate(${(P.x + 1) / 2 * w}px,${(1 - P.y) / 2 * h}px)`; });
+    pins.forEach(([el, at, a]) => { const o = clamp(a(p)); el.style.opacity = o; el.style.visibility = o < 0.05 ? 'hidden' : 'visible'; P.copy(at).project(cam); if (el.lastElementChild) el.lastElementChild.style.translate = `${Math.min(0, w - 12 - (P.x + 1) / 2 * w - el.lastElementChild.offsetLeft - el.lastElementChild.offsetWidth)}px 0`; el.style.transform = `translate(${(P.x + 1) / 2 * w}px,${(1 - P.y) / 2 * h}px)`; });
     { const a = P.set(-1.141, 1.976, 0.276).project(cam).x, b = P.set(-0.941, 1.976, 0.276).project(cam).x; $('#scan').style.setProperty('--s', Math.round((b - a) / 2 * w) + 'px'); }
     pick(p); canvas.classList.toggle('hand', !!hot);
 

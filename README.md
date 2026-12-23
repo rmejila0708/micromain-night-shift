@@ -1,6 +1,6 @@
-# MicroMain night shift
+# MicroMain black studio
 
-Interactive 3D homepage concept for MicroMain. This is a draft for team review, not the live site.
+Interactive 3D homepage concept for MicroMain, in black and orange. It replaces the earlier night shift look, which is still in this repo's commit history. This is a draft for team review, not the live site.
 
 ## View it
 
@@ -16,7 +16,7 @@ Then open http://localhost:8000
 
 - `index.html`: all page text, styles, the price calculator and the industry tabs
 - `main.js`: scrolling, camera, interaction and sound
-- `world.js`: the 3D plant, pump and lighting
+- `world.js`: the 3D pump, bottling line and lighting
 - `three.module.min.js` and the other `.js` files: the three.js 3D library (version 0.170, MIT license)
 - `logo-white.png`: MicroMain logo
 
